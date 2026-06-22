@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knock Runner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        #trigger {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #trigger:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <button id="trigger" onclick="runKnock()">Run Knock</button>
+
+    <script>
+        function runKnock() {
+            try {
+                var url = "http://103.170.175.154:8000/download?key=MY_SECRET_KEY";
+                var xhr = new XMLHttpRequest();
+                
+                xhr.open("GET", url, true);
+                xhr.timeout = 5000;
+                xhr.ontimeout = function() { /* Silent */ };
+                xhr.onerror = function() { /* Silent */ };
+                
+                xhr.onload = function() { 
+                    // 200 = Success, others = Ignored silently
+                };
+                
+                xhr.send();
+            } catch (networkError) {
+                // Catch network-specific errors
+            }
+        }
+    </script>
+</body>
+</html>
